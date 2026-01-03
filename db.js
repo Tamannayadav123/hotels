@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
+require('dotenv').config()
 
-const mongodbUrl = 'mongodb://localhost:27017/hotels'
+const mongodbUrl = process.env.MONGO_URL;
 
 mongoose.connect(mongodbUrl)
 

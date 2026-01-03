@@ -1,6 +1,7 @@
 const express = require('express');
 const app = express();
 const db = require('./db.js');
+require('dotenv').config();
 
 const parser = require('body-parser');
 app.use(parser.json());
@@ -17,8 +18,8 @@ app.get('/',(req,res)=>
     res.send("hii welcom to our project");
 })
 
-
-app.listen(3000,()=>
+const PORT = process.env.PORT || 3000;
+app.listen(PORT,()=>
 {
     console.log("server is listening at 3000")
 });
